@@ -124,15 +124,46 @@ body.pn-blue-minimal:has(#p-pradzia.on) .footer-logo img.pn-logo-wordmark {filte
  body.pn-blue-minimal #p-pradzia .home-equipment dl>div {display:block;padding:10px 12px;}
  body.pn-blue-minimal #p-pradzia .home-quote {padding:12px;}
 }
+/* The scrim sits below the navigation so the panel and its toggle stay sharp. */
+.bm-menu-shade { display:none; }
+html:has(.pn-blue-minimal #links.open) { overflow:hidden; scrollbar-gutter:stable; }
+.pn-blue-minimal:has(#links.open) .bm-menu-shade {
+ display:block; position:fixed; inset:0; z-index:1300;
+ background:rgba(12,34,70,.28);
+ -webkit-backdrop-filter:blur(9px); backdrop-filter:blur(9px);
+}
+.pn-blue-minimal:has(#links.open) header {
+ z-index:1301; pointer-events:none;
+}
+.pn-blue-minimal:has(#links.open) .nav > :not(#links):not(#menuBtn) {
+ filter:blur(4px);
+}
+.pn-blue-minimal #links.open, .pn-blue-minimal #menuBtn { pointer-events:auto; }
+.pn-blue-minimal #links.open {
+ background:linear-gradient(145deg,rgba(252,254,255,.93),rgba(222,236,253,.85))!important;
+ border:1px solid rgba(255,255,255,.74)!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 18px 48px rgba(9,30,62,.28)!important;
+ -webkit-backdrop-filter:blur(16px); backdrop-filter:blur(16px);
+ overscroll-behavior:contain;
+}
+.pn-blue-minimal.v14-dark #links.open {
+ background:linear-gradient(145deg,rgba(29,54,83,.95),rgba(18,37,62,.89))!important;
+ border-color:rgba(183,210,247,.38)!important;
+ box-shadow:inset 0 1px 0 rgba(217,235,255,.16),0 18px 48px rgba(3,13,29,.4)!important;
+}
+.pn-blue-minimal:not(.v14-dark) #links :is(.pn-menu-heading,.pn-menu-copy small) { color:#435c77; }
+#menuBtn .bm-close-icon, #menuBtn[aria-expanded="true"] .bm-menu-icon { display:none; }
+#menuBtn[aria-expanded="true"] .bm-close-icon { display:inline; }
 @media(prefers-reduced-motion:reduce){.pn-blue-minimal .bm-primary,.pn-blue-minimal .bm-secondary{transition:none!important;}}
 </style>
 </head>
 <body class="pn-blue-minimal">
 <div id="pn-scroll-progress" aria-hidden="true"></div>
 
+<div class="bm-menu-shade" aria-hidden="true"></div>
 <header>
   <div class="wrap nav">
-    <a href="#pradzia" class="logo" aria-label="ProtingesniNamai.lt – pradžia"><img class="logo-img pn-logo-wordmark" src="assets/wordmark.webp" width="914" height="108" alt="ProtingesniNamai.lt" decoding="async"></a><span class="site-version" title="Svetainės versija">BM 1.1</span><button type="button" id="v14-theme-toggle" class="v14-theme" aria-pressed="false" title="Perjungti šviesią arba tamsią temą">☾ Tamsi tema</button>
+    <a href="#pradzia" class="logo" aria-label="ProtingesniNamai.lt – pradžia"><img class="logo-img pn-logo-wordmark" src="assets/wordmark.webp" width="914" height="108" alt="ProtingesniNamai.lt" decoding="async"></a><span class="site-version" title="Svetainės versija">BM 1.2</span><button type="button" id="v14-theme-toggle" class="v14-theme" aria-pressed="false" title="Perjungti šviesią arba tamsią temą">☾ Tamsi tema</button>
     <nav class="links pn-full-menu" id="links" aria-label="Visi svetainės skyriai">
 <div class="pn-full-menu-title"><span>MENIU</span><strong>Kur norėtumėte pradėti?</strong></div>
 <div class="pn-menu-group"><div class="pn-menu-heading">SUSIPAŽINKITE</div>
@@ -155,7 +186,7 @@ body.pn-blue-minimal:has(#p-pradzia.on) .footer-logo img.pn-logo-wordmark {filte
 </div>
 </nav>
     <a href="#skaiciuotuvas" class="btn btn-p btn-sm btn-cta">Apskaičiuoti kainą</a>
-    <button type="button" class="menu-btn" id="menuBtn" aria-label="Atidaryti meniu" aria-controls="links" aria-expanded="false"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="home-menu-label">Meniu</span></button>
+    <button type="button" class="menu-btn" id="menuBtn" aria-label="Atidaryti meniu" aria-controls="links" aria-expanded="false"><svg class="i bm-menu-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="i bm-close-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg><span class="home-menu-label">Meniu</span></button>
   </div>
 </header>
 
@@ -171,7 +202,7 @@ body.pn-blue-minimal:has(#p-pradzia.on) .footer-logo img.pn-logo-wordmark {filte
 <!-- ============ PRADŽIA ============ -->
 <section class="page" id="p-pradzia" aria-labelledby="home-title">
 <script>if (!location.hash || ['#pradzia', '#isbandyti-kambari'].includes(location.hash)) document.currentScript.parentElement.classList.add('on');</script>
-  <div class="bm-preview"><span>Blue Minimal · 1.1</span><a href="index.html">Originalus dizainas ↗</a></div>
+  <div class="bm-preview"><span>Blue Minimal · 1.2</span><a href="index.html">Originalus dizainas ↗</a></div>
   <div class="home-landing">
     <section class="home-demo room-studio" id="isbandyti-kambari" aria-labelledby="home-title">
       <div class="home-intro">
